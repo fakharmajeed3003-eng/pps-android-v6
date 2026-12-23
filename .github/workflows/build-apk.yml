@@ -36,6 +36,23 @@ jobs:
             npx cap add android
           fi
 
+      - name: Add Camera Permission to AndroidManifest
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          if manifest.exists():
+              content = manifest.read_text(encoding="utf-8")
+              perms = (
+                  '    <uses-permission android:name="android.permission.CAMERA" />\n'
+                  '    <uses-feature android:name="android.hardware.camera" android:required="false" />\n'
+              )
+              if "android.permission.CAMERA" not in content and "<application" in content:
+                  content = content.replace("<application", perms + "    <application", 1)
+                  manifest.write_text(content, encoding="utf-8")
+          EOF
+
       - name: Sync Capacitor Android
         run: npx cap sync android
 
