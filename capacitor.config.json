@@ -1,0 +1,8 @@
+﻿{
+  "appId": "com.pps.schoolmanagement",
+  "appName": "PPS School",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
